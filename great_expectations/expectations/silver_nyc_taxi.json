@@ -1,0 +1,46 @@
+{
+  "expectation_suite_name": "silver_nyc_taxi",
+  "expectations": [
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": { "min_value": 900000, "max_value": 20000000 },
+      "meta": { "notes": "Silver should retain at least 90% of bronze rows after cleaning" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "pickup_datetime", "mostly": 1.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "dropoff_datetime", "mostly": 1.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "fare_amount", "mostly": 1.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "fare_amount", "min_value": 0.0, "max_value": 1000.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "trip_distance", "min_value": 0.01, "max_value": 500.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "trip_duration_mins", "min_value": 1.0, "max_value": 300.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "passenger_count", "min_value": 1, "max_value": 9 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "pickup_hour", "min_value": 0, "max_value": 23 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "_transformed_at", "mostly": 1.0 }
+    }
+  ]
+}

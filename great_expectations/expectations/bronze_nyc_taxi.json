@@ -1,0 +1,47 @@
+{
+  "expectation_suite_name": "bronze_nyc_taxi",
+  "expectations": [
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": { "min_value": 1000000, "max_value": 25000000 },
+      "meta": { "notes": "Monthly NYC Taxi file typically 8–15M rows; alert outside 1M–25M" }
+    },
+    {
+      "expectation_type": "expect_column_to_exist",
+      "kwargs": { "column": "pickup_datetime" }
+    },
+    {
+      "expectation_type": "expect_column_to_exist",
+      "kwargs": { "column": "dropoff_datetime" }
+    },
+    {
+      "expectation_type": "expect_column_to_exist",
+      "kwargs": { "column": "fare_amount" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "pickup_datetime", "mostly": 0.99 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "fare_amount", "mostly": 0.99 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "fare_amount", "min_value": -10, "max_value": 5000, "mostly": 0.999 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "passenger_count", "min_value": 0, "max_value": 9, "mostly": 0.999 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": { "column": "VendorID", "value_set": [1, 2], "mostly": 0.99 }
+    },
+    {
+      "expectation_type": "expect_column_to_exist",
+      "kwargs": { "column": "_ingested_at" },
+      "meta": { "notes": "Ingestion metadata must always be present" }
+    }
+  ]
+}

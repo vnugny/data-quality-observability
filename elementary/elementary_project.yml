@@ -1,0 +1,19 @@
+name: nyc_taxi_elementary
+version: "1.0.0"
+config-version: 2
+profile: elementary
+
+model-paths:  ["models"]
+packages-install-path: dbt_packages
+
+models:
+  nyc_taxi_elementary:
+    +meta:
+      elementary:
+        timestamp_column: "pickup_date"
+
+vars:
+  # Elementary anomaly detection config
+  anomaly_sensitivity: 3          # z-score threshold
+  days_back: 14                   # days of history for anomaly baseline
+  backfill_days_back: 30

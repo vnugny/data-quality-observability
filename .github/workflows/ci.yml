@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check anomaly_detection/ alerting/ lineage/ dags/ tests/
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest tests/ -v --tb=short
+
+  ge-validate:
+    name: Validate GE Expectation Suites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install great-expectations==0.18.15
+      - name: Check expectation JSON is valid
+        run: |
+          python -c "
+          import json, glob
+          for f in glob.glob('great_expectations/expectations/*.json'):
+              with open(f) as fh:
+                  data = json.load(fh)
+              assert 'expectations' in data, f'{f} missing expectations key'
+              print(f'OK: {f} ({len(data[\"expectations\"])} expectations)')
+          "

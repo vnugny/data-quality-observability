@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: Silver layer cleaned trip facts
+    config:
+      elementary:
+        timestamp_column: pickup_datetime
+    columns:
+      - name: trip_id
+        tests:
+          - unique
+          - not_null
+      - name: fare_amount
+        tests:
+          - not_null
+          - elementary.column_anomalies:
+              column_anomalies:
+                - average
+                - min
+                - max
+                - null_count
+              anomaly_sensitivity: 3
+      - name: trip_distance
+        tests:
+          - elementary.column_anomalies:
+              column_anomalies:
+                - average
+                - max
+              anomaly_sensitivity: 3
+      - name: pickup_datetime
+        tests:
+          - not_null
+          - elementary.column_anomalies:
+              column_anomalies:
+                - null_count
+
+  - name: agg_hourly_trips
+    description: Gold hourly trip aggregations
+    config:
+      elementary:
+        timestamp_column: pickup_date
+    columns:
+      - name: trip_count
+        tests:
+          - not_null
+          - elementary.column_anomalies:
+              column_anomalies:
+                - average
+                - min
+              anomaly_sensitivity: 3
+      - name: avg_fare
+        tests:
+          - not_null
+          - elementary.column_anomalies:
+              column_anomalies:
+                - average
+              anomaly_sensitivity: 3
+
+  - name: agg_daily_revenue
+    description: Gold daily revenue rollup
+    config:
+      elementary:
+        timestamp_column: pickup_date
+    columns:
+      - name: total_revenue
+        tests:
+          - not_null
+          - elementary.table_anomalies:
+              table_anomalies:
+                - row_count
+              anomaly_sensitivity: 3
+      - name: wow_revenue_pct
+        tests:
+          - elementary.column_anomalies:
+              column_anomalies:
+                - average
+              anomaly_sensitivity: 4

@@ -1,0 +1,39 @@
+{
+  "expectation_suite_name": "gold_nyc_taxi",
+  "expectations": [
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": { "min_value": 24, "max_value": 744 },
+      "meta": { "notes": "hourly_trips: 24 rows/day minimum, up to 31 days * 24 hours" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "pickup_date" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "trip_count" }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "trip_count", "min_value": 1, "max_value": 100000 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "avg_fare", "min_value": 2.5, "max_value": 500.0 }
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "pickup_hour", "min_value": 0, "max_value": 23 }
+    },
+    {
+      "expectation_type": "expect_column_pair_values_to_be_equal",
+      "kwargs": {
+        "column_A": "pickup_hour",
+        "column_B": "pickup_hour",
+        "mostly": 1.0
+      },
+      "meta": { "notes": "Placeholder — extend with cross-column business rules" }
+    }
+  ]
+}
