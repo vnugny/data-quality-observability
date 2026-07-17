@@ -1,7 +1,6 @@
 import os
 from unittest.mock import MagicMock, patch
 
-import pytest
 from alerting.slack_notifier import QualityAlert, send_alert, send_sla_breach
 
 

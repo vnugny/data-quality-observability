@@ -10,7 +10,15 @@ from typing import Any
 
 import requests
 
-SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL", "")
+
+def _webhook_url() -> str:
+    """Read the webhook at call time, not import time.
+
+    Secrets are commonly injected into the environment after this module is
+    imported (Airflow workers, container entrypoints), so capturing the value
+    once at import would silently disable alerting even when it is configured.
+    """
+    return os.getenv("SLACK_WEBHOOK_URL", "")
 
 
 @dataclass
@@ -26,7 +34,8 @@ class QualityAlert:
 
 def send_alert(alert: QualityAlert) -> bool:
     """Post a Block Kit message to Slack. Returns True on success."""
-    if not SLACK_WEBHOOK_URL:
+    webhook_url = _webhook_url()
+    if not webhook_url:
         print("[slack] SLACK_WEBHOOK_URL not set — skipping notification")
         return False
 
@@ -75,7 +84,7 @@ def send_alert(alert: QualityAlert) -> bool:
     payload = {"blocks": blocks}
 
     try:
-        resp = requests.post(SLACK_WEBHOOK_URL, json=payload, timeout=5)
+        resp = requests.post(webhook_url, json=payload, timeout=5)
         resp.raise_for_status()
         return True
     except Exception as exc:
@@ -99,12 +108,13 @@ def send_sla_breach(pipeline: str, layer: str, expected_by: str, current_time: s
             ],
         },
     ]
-    if not SLACK_WEBHOOK_URL:
+    webhook_url = _webhook_url()
+    if not webhook_url:
         print("[slack] SLACK_WEBHOOK_URL not set — skipping SLA notification")
         return False
 
     try:
-        resp = requests.post(SLACK_WEBHOOK_URL, json={"blocks": blocks}, timeout=5)
+        resp = requests.post(webhook_url, json={"blocks": blocks}, timeout=5)
         resp.raise_for_status()
         return True
     except Exception as exc:

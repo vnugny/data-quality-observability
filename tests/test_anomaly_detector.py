@@ -1,4 +1,3 @@
-import pytest
 from anomaly_detection.detector import AnomalyMethod, detect_iqr, detect_zscore
 
 

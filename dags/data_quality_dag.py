@@ -54,9 +54,7 @@ def run_ge_validation(layer: str, **context) -> dict:
 def run_anomaly_detection(**context) -> None:
     from anomaly_detection.rules import evaluate_rules
 
-    ti    = context["ti"]
-    year  = context["data_interval_start"].year
-    month = context["data_interval_start"].month
+    ti = context["ti"]
 
     metrics = {
         "bronze_row_count":   ti.xcom_pull(task_ids="validate_bronze", key="bronze_row_count") or 0,
