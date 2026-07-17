@@ -1,5 +1,7 @@
 # data-quality-observability
 
+[![CI](https://github.com/vnugny/data-quality-observability/actions/workflows/ci.yml/badge.svg)](https://github.com/vnugny/data-quality-observability/actions/workflows/ci.yml)
+
 Data quality and observability framework for the NYC Taxi lakehouse pipeline. Layers onto [data-lakehouse-pipeline](https://github.com/vnugny/data-lakehouse-pipeline) with run-time validation, column-level lineage, statistical anomaly detection, and Slack alerting.
 
 ## Architecture
