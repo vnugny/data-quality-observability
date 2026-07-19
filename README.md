@@ -13,20 +13,20 @@ flowchart TD
     end
 
     subgraph Quality [data_quality_observability DAG]
-        VB[validate_bronze\nGreat Expectations]
-        VS[validate_silver\nGreat Expectations]
-        VG[validate_gold\nGreat Expectations]
-        DA[detect_anomalies\nZ-score / IQR]
+        VB[validate_bronze<br/>Great Expectations]
+        VS[validate_silver<br/>Great Expectations]
+        VG[validate_gold<br/>Great Expectations]
+        DA[detect_anomalies<br/>Z-score / IQR]
         NS[notify_slack]
         VB & VS & VG --> DA --> NS
     end
 
     subgraph Lineage [OpenLineage]
-        OL[Marquez\nlineage store]
+        OL[Marquez<br/>lineage store]
     end
 
     subgraph Elementary [dbt Elementary]
-        EA[column anomaly tests\n14-day rolling window]
+        EA[column anomaly tests<br/>14-day rolling window]
     end
 
     DBT -->|ExternalTaskSensor| VB & VS & VG
